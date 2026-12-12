@@ -1,0 +1,23 @@
+# --- Secrets : ne JAMAIS publier ---
+*.env
+.env*
+connect*.py
+*password*
+*mot_de_passe*
+pg_service.conf
+.pgpass
+
+# --- Données brutes : trop lourdes / déjà publiques (sources citées dans le README) ---
+01_DONNEES_BRUTES/
+
+# --- Fichiers temporaires ---
+~$*
+*.tmp
+*.bak
+*.qgz~
+*.qgs~
+04_CARTES/scripts/journal_script.txt
+__pycache__/
+.DS_Store
+Thumbs.db
+desktop.ini
