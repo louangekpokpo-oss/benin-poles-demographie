@@ -25,20 +25,23 @@ Ces écarts posent une question d'aménagement : pression foncière, transports 
 ## Démarche
 
 ```
-12 PDF officiels (RGPH4)  →  Excel (contrôles)  →  PostgreSQL / PostGIS  →  QGIS (carte)
-                                                                        →  Power BI (à venir)
+12 PDF officiels (RGPH4)  →  Power Query, puis Python  →  Excel (contrôles)  →  PostgreSQL / PostGIS  →  QGIS (carte)
+                                                                                                    →  Power BI (à venir)
 ```
 
-1. **Collecte** : population par commune extraite des 12 plaquettes départementales du RGPH4 (INSAE), récupérées via Internet Archive (site officiel indisponible).
-2. **Contrôle qualité** (`02_DONNEES_TRAITEES/base_communes.xlsx`) :
+1. **Collecte** : les 12 plaquettes départementales du RGPH4 (INSAE) ont été récupérées via Internet Archive, le site officiel étant indisponible. Ce sont des copies exactes des fichiers publiés.
+2. **Extraction des tableaux PDF**, en deux temps :
+   - **Power Query (Power BI Desktop)** pour l'Alibori et l'Atacora (`05_ANALYSES/extraction_RGPH4.pbix`) : choix des colonnes, suppression des lignes d'en-tête, typage des nombres ;
+   - les plaquettes n'ayant **pas toutes la même mise en page** (l'Atlantique, par exemple), il aurait fallu adapter la requête PDF par PDF. L'extraction des **12 départements** a donc été **automatisée en Python** (`02_DONNEES_TRAITEES/scripts/extraction_rgph4.py`). Les nombres étant écrits avec des espaces (« 1 234 567 »), le script retient le seul découpage qui respecte *total = hommes + femmes*, et rapproche les orthographes différentes (Djakotomè / Djakotomey, Sèmè-Kpodji / Sèmè-Podji…).
+3. **Contrôle qualité** (`02_DONNEES_TRAITEES/base_communes.xlsx`) :
    - hommes + femmes = total pour chacune des **77 communes** ;
    - somme des communes = total de chaque département = **total national (10 008 749 habitants)**.
-3. **Base de données spatiale** (`03_BASE_DE_DONNEES/scripts/`) :
+4. **Base de données spatiale** (`03_BASE_DE_DONNEES/scripts/`) :
    - jointure des données de population aux limites communales par **code commune** (et non par nom, car les orthographes diffèrent selon les sources) ;
    - calcul des superficies et densités en **UTM zone 31N (EPSG:32631)**, une projection en mètres adaptée au calcul de surfaces ;
    - agrégation par pôle (`ST_Union`) et parts relatives (fonctions de fenêtre SQL).
-4. **Cartographie** (`04_CARTES/`) : carte choroplèthe sous QGIS. La mise en page est entièrement **générée par un script PyQGIS**, donc reproductible.
-5. **Carte web** : un script Python (GDAL/OGR) refait la jointure et le calcul des densités indépendamment de PostGIS, puis exporte un GeoJSON stylé que GitHub affiche comme carte interactive. Les résultats par pôle sont **identiques** à ceux de PostGIS (contrôle croisé).
+5. **Cartographie** (`04_CARTES/`) : carte choroplèthe sous QGIS. La mise en page est entièrement **générée par un script PyQGIS**, donc reproductible.
+6. **Carte web** : un script Python (GDAL/OGR) refait la jointure et le calcul des densités indépendamment de PostGIS, puis exporte un GeoJSON stylé que GitHub affiche comme carte interactive. Les résultats par pôle sont **identiques** à ceux de PostGIS (contrôle croisé).
 
 ---
 
@@ -46,18 +49,19 @@ Ces écarts posent une question d'aménagement : pression foncière, transports 
 
 | Outil | Utilisation |
 |---|---|
-| **Power Query** (Power BI Desktop) | Extraction des tableaux depuis les PDF |
-| **Excel** | Saisie structurée et contrôles de cohérence |
+| **Power Query** (Power BI Desktop) | Première extraction des tableaux PDF (Alibori, Atacora) |
+| **Python** | Extraction automatisée des 12 PDF, contrôle croisé, export GeoJSON (GDAL/OGR) |
+| **Excel** | Structuration des données et contrôles de cohérence |
 | **PostgreSQL 18 + PostGIS 3.6** | Base spatiale, jointures, calculs de surfaces et de densités |
 | **QGIS 3.40** | Cartographie et mise en page |
-| **Python (PyQGIS)** | Automatisation de la mise en page et de l'export |
+| **PyQGIS** | Automatisation de la mise en page et de l'export de la carte |
 
 ---
 
 ## Organisation du dépôt
 
 ```
-02_DONNEES_TRAITEES/     Population 2013 et 2002 par commune, avec contrôles
+02_DONNEES_TRAITEES/     Population 2013 et 2002 par commune, avec contrôles, et script d'extraction des PDF
 03_BASE_DE_DONNEES/      Scripts SQL numérotés (01 → 05), à exécuter dans l'ordre
 04_CARTES/               Projet QGIS, carte finale (PNG 300 dpi) et script PyQGIS
 05_ANALYSES/             Fichier Power BI (extraction Power Query)
@@ -95,3 +99,5 @@ Les **données brutes** (PDF du recensement, fichiers GeoJSON) ne sont pas versi
 ---
 
 **Autrice** : Akpéné Louange Roche KPOKPO, analyste de données (géomatique & IA)
+
+*Certains scripts (extraction Python, mise en page PyQGIS, export GeoJSON) ont été écrits avec l'assistance de Claude (IA) ; la conception de l'analyse, les traitements et les contrôles ont été menés et vérifiés par l'autrice.*
