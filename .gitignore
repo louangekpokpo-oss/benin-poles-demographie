@@ -21,3 +21,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- Documents internes (gardés en local, pas sur GitHub) ---
+Resume_projet_analyse_geospatiale_poles_Benin.pdf
+02_DONNEES_TRAITEES/liste_communes_poles.xlsx
