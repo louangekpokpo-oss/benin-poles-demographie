@@ -94,4 +94,4 @@ Les **données brutes** (PDF du recensement, fichiers GeoJSON) ne sont pas versi
 
 ---
 
-**Auteur** : Akpéné Louange Roche KPOKPO, analyste de données (géomatique & IA)
+**Autrice** : Akpéné Louange Roche KPOKPO, analyste de données (géomatique & IA)
