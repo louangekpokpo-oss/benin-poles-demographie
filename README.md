@@ -16,7 +16,7 @@
 
 👉 **Autant d'habitants sur 1 % du pays que sur 44 %.** Le Grand-Nokoué (Cotonou et ses environs) est environ **40 fois plus dense** que le Nord-Est.
 
-🗺️ **Carte interactive** : ouvrez [`04_CARTES/communes_densite_2013.geojson`](04_CARTES/communes_densite_2013.geojson) et cliquez sur une commune pour voir sa population et sa densité.
+📂 **Données réutilisables** : [`04_CARTES/communes_densite_2013.geojson`](04_CARTES/communes_densite_2013.geojson) contient, pour les 77 communes, la population 2013 (totale, hommes, femmes), la superficie et la densité, avec les limites communales en WGS84. Il s'ouvre directement dans QGIS ou dans un outil web.
 
 Ces écarts posent une question d'aménagement : pression foncière, transports et risques d'inondation au Sud ; distances d'accès aux services au Nord.
 
@@ -41,7 +41,7 @@ Ces écarts posent une question d'aménagement : pression foncière, transports 
    - calcul des superficies et densités en **UTM zone 31N (EPSG:32631)**, une projection en mètres adaptée au calcul de surfaces ;
    - agrégation par pôle (`ST_Union`) et parts relatives (fonctions de fenêtre SQL).
 5. **Cartographie** (`04_CARTES/`) : carte choroplèthe sous QGIS. La mise en page est entièrement **générée par un script PyQGIS**, donc reproductible.
-6. **Carte web** : un script Python (GDAL/OGR) refait la jointure et le calcul des densités indépendamment de PostGIS, puis exporte un GeoJSON stylé que GitHub affiche comme carte interactive. Les résultats par pôle sont **identiques** à ceux de PostGIS (contrôle croisé).
+6. **Contrôle croisé et export** : un script Python (GDAL/OGR) refait la jointure et le calcul des densités **indépendamment de PostGIS**, puis exporte le résultat en GeoJSON (WGS84). Les résultats par pôle sont **identiques** à ceux de PostGIS.
 
 ---
 
